@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- If the script at the bottom of this page changes, the sha256 value below must be updated or the script will not run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aPAzKkMV76SYKRRN9obYnGp5hxgb6mxhL4JBaVnTYyg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-juBk3DxFs8lDJExpk6N7BWtLYk5bqnj60vLcvfkoS8o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NC Construction LLC — Custom Builds, Remodels &amp; Additions</title>
@@ -144,6 +144,22 @@
   .nav-links a:hover{color:var(--blue-glow);}
   .nav-links a.btn-amber,.nav-links a.btn-amber:hover{color:#1a0f00;}
   @media (min-width:921px){.nav-links a.btn-amber{display:none;}}
+  /* phone and email under the Contact link: drops down on a computer, listed in the menu on a phone */
+  .nav-contact{position:relative;}
+  .nav-contact > a{display:block;}
+  .nav-contact-info{display:flex;flex-direction:column;gap:12px;}
+  .nav-links .nav-contact-info a{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.01em;text-transform:none;color:var(--chrome-1);}
+  .nav-links .nav-contact-info a:hover{color:var(--blue-glow);}
+  @media (min-width:921px){
+    .nav-contact{padding:14px 0;margin:-14px 0;}
+    .nav-contact-info{
+      position:absolute;top:100%;right:0;padding:20px 24px;white-space:nowrap;
+      background:var(--ink);border:1px solid var(--line-strong);border-radius:3px;
+      opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s;
+    }
+    .nav-contact:hover .nav-contact-info,.nav-contact:focus-within .nav-contact-info{opacity:1;visibility:visible;}
+  }
+  @media (max-width:920px){.nav-contact-info{margin-top:14px;}}
   .nav-cta{display:flex;align-items:center;gap:16px;}
   .nav-toggle{display:none;background:none;border:1px solid var(--line-strong);color:var(--text);padding:8px 10px;border-radius:2px;cursor:pointer;}
 
@@ -494,7 +510,13 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#plan">Plan Your Project</a>
       <a href="#companies">Our Companies</a>
-      <a href="#contact">Contact</a>
+      <div class="nav-contact">
+        <a href="#contact">Contact</a>
+        <div class="nav-contact-info">
+          <a href="tel:+17122296364">(712) 229-6364</a>
+          <a href="mailto:ncconstruction518@gmail.com">ncconstruction518@gmail.com</a>
+        </div>
+      </div>
       <a href="#plan" class="btn btn-amber" style="margin-top:8px;">Get a Free Scope</a>
     </nav>
     <div class="nav-cta">
@@ -1470,6 +1492,7 @@
   panel.addEventListener('click', function(e){ if(e.target === panel) panel.close(); });
   // emptying the grid also stops any video that is playing
   panel.addEventListener('close', function(){
+    if(panel.open) return; // opened again before this event arrived
     document.documentElement.style.overflow = '';
     panelGrid.textContent = '';
   });
