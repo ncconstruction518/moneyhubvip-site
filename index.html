@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- If the script at the bottom of this page changes, the sha256 value below must be updated or the script will not run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uNHqJvglrBRs/xR/V3j6kzUQ8KDEXOiQbtVAmxwT48I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+3rVdMTxkAjoEwANm6AavOi4QDVlzdxXpQX5EdBxzY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NC Construction LLC — Custom Builds, Remodels &amp; Additions</title>
@@ -262,6 +262,12 @@
   .portfolio-shots{display:flex;gap:2px;aspect-ratio:4/3;}
   .portfolio-shot{position:relative;flex:1 1 0;min-width:0;}
   .portfolio-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .portfolio-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;}
+  .portfolio-shot video ~ .portfolio-tag{bottom:auto;top:8px;pointer-events:none;}
+  @media (max-width:600px){
+    .portfolio-shots.has-video{flex-direction:column;aspect-ratio:auto;}
+    .portfolio-shots.has-video .portfolio-shot{flex:none;aspect-ratio:4/3;}
+  }
   .portfolio-tag{
     position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:2px;background:var(--ink-veil);
     font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);
@@ -1032,7 +1038,7 @@
   // ---- Portfolio photos (read from portfolio.json) ----
   // Accepts a list of photos, or an object holding one. Each entry can be a plain
   // image address, or an object with an image, a before/after pair, or its own photo list.
-  var SRC_KEYS = ['src','url','image','path','photo','img','file','filename','imageUrl','photoUrl'];
+  var SRC_KEYS = ['src','url','video','image','path','photo','img','file','filename','imageUrl','photoUrl'];
   var TEXT_KEYS = ['caption','title','name','description','label','alt'];
   var LIST_KEYS = ['photos','images','projects','items','portfolio','entries'];
 
@@ -1053,6 +1059,7 @@
     }
     return null;
   }
+  function isVideo(url){ return /\.(mp4|m4v|webm|mov)$/i.test(new URL(url).pathname); }
   function findText(value){
     for(var i = 0; i < TEXT_KEYS.length; i++){
       var v = value[TEXT_KEYS[i]];
@@ -1078,11 +1085,11 @@
     var shots = [];
     ['before','during','after'].forEach(function(tag){
       var url = findUrl(value[tag]);
-      if(url) shots.push({url:url, tag:tag});
+      if(url) shots.push({url:url, tag:tag, poster:value[tag] && safeUrl(value[tag].poster)});
     });
     if(!shots.length){
       var single = findUrl(value);
-      if(single) shots.push({url:single, tag:''});
+      if(single) shots.push({url:single, tag:'', poster:safeUrl(value.poster)});
     }
     if(shots.length) out.push({text:text, shots:shots, section:section || ''});
     var list = findList(value);
@@ -1113,10 +1120,21 @@
       job.shots.forEach(function(shot){
         var box = document.createElement('div');
         box.className = 'portfolio-shot';
-        var img = document.createElement('img');
-        img.loading = 'lazy';
-        img.alt = (job.text || 'NC Construction project photo') + (shot.tag ? ' (' + shot.tag + ')' : '');
-        // a photo that can't load is removed; if none are left, the message comes back
+        var video = isVideo(shot.url);
+        var img = document.createElement(video ? 'video' : 'img');
+        var label = (job.text || 'NC Construction project ' + (video ? 'video' : 'photo')) + (shot.tag ? ' (' + shot.tag + ')' : '');
+        if(video){
+          img.controls = true;
+          img.playsInline = true;
+          img.preload = 'metadata';
+          img.setAttribute('aria-label', label);
+          if(shot.poster) img.poster = shot.poster;
+          row.classList.add('has-video');
+        } else {
+          img.loading = 'lazy';
+          img.alt = label;
+        }
+        // a photo or video that can't load is removed; if none are left, the message comes back
         img.addEventListener('error', function(){
           box.remove();
           if(!row.children.length) card.remove();
