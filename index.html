@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- If the script at the bottom of this page changes, the sha256 value below must be updated or the script will not run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AGw/oSu2WUcPs11o6AMeT0K6n8rwxC2EVal0T4CVY7w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uNHqJvglrBRs/xR/V3j6kzUQ8KDEXOiQbtVAmxwT48I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NC Construction LLC — Custom Builds, Remodels &amp; Additions</title>
@@ -245,7 +245,8 @@
     .progress-cell:first-child{border-top:none;}}
 
   /* PORTFOLIO */
-  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .portfolio-group{grid-column:1/-1;margin:0;}
   .portfolio-placeholder{
     aspect-ratio:4/3;border:1px dashed var(--line-strong);border-radius:3px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
@@ -1065,16 +1066,17 @@
     }
     return null;
   }
-  function collectJobs(value, fallbackText, depth, out){
+  function collectJobs(value, fallbackText, depth, out, section){
     if(typeof value === 'string') value = {src:value};
     if(!value || typeof value !== 'object' || depth > 4) return out;
     if(Array.isArray(value)){
-      value.forEach(function(v){ collectJobs(v, fallbackText, depth + 1, out); });
+      value.forEach(function(v){ collectJobs(v, fallbackText, depth + 1, out, section); });
       return out;
     }
     var text = findText(value) || fallbackText;
+    if(typeof value.section === 'string' && value.section.trim()) section = value.section.trim();
     var shots = [];
-    ['before','after'].forEach(function(tag){
+    ['before','during','after'].forEach(function(tag){
       var url = findUrl(value[tag]);
       if(url) shots.push({url:url, tag:tag});
     });
@@ -1082,9 +1084,9 @@
       var single = findUrl(value);
       if(single) shots.push({url:single, tag:''});
     }
-    if(shots.length) out.push({text:text, shots:shots});
+    if(shots.length) out.push({text:text, shots:shots, section:section || ''});
     var list = findList(value);
-    if(list) collectJobs(list, text, depth + 1, out);
+    if(list) collectJobs(list, text, depth + 1, out, section);
     return out;
   }
 
@@ -1094,7 +1096,15 @@
   function showJobs(jobs){
     if(!jobs.length) return;
     portfolioGrid.textContent = '';
+    var lastSection = '';
     jobs.forEach(function(job){
+      if(job.section && job.section !== lastSection){
+        var heading = document.createElement('h3');
+        heading.className = 'portfolio-group';
+        heading.textContent = job.section;
+        portfolioGrid.appendChild(heading);
+      }
+      lastSection = job.section;
       var card = document.createElement('figure');
       card.className = 'portfolio-item';
       var row = document.createElement('div');
@@ -1110,7 +1120,7 @@
         img.addEventListener('error', function(){
           box.remove();
           if(!row.children.length) card.remove();
-          if(!portfolioGrid.children.length) portfolioGrid.appendChild(portfolioEmpty);
+          if(!portfolioGrid.querySelector('.portfolio-item')){ portfolioGrid.textContent = ''; portfolioGrid.appendChild(portfolioEmpty); }
         });
         img.src = shot.url;
         box.appendChild(img);

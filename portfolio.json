@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "section": "Decks",
+    "photos": [
+      {
+        "caption": "Lakeside covered deck with timber framing and a stone fireplace",
+        "before": "photos/lakeside-deck-before.jpg",
+        "after": "photos/lakeside-deck-after.jpg"
+      },
+      {
+        "caption": "Lakeside patio with a curved cedar wall and pergola",
+        "before": "photos/lakeside-patio-before.jpg",
+        "after": "photos/lakeside-patio-after.jpg"
+      },
+      {
+        "caption": "Wood deck with railing and lattice skirting",
+        "during": "photos/wood-deck-during.jpg",
+        "after": "photos/wood-deck-after.jpg"
+      },
+      {
+        "caption": "Wood deck stairs and railing",
+        "during": "photos/wood-deck-railing-during.jpg",
+        "after": "photos/wood-deck-stairs-after.jpg"
+      },
+      {
+        "caption": "Poolside wood deck, with steps down to the yard",
+        "during": "photos/pool-deck-during.jpg",
+        "after": "photos/pool-deck-steps-after.jpg"
+      },
+      {
+        "caption": "Poolside wood deck, stairs and railing",
+        "during": "photos/pool-deck-walkway-during.jpg",
+        "after": "photos/pool-deck-stairs-after.jpg"
+      },
+      {
+        "caption": "Front entry with a concrete walk, new steps and railing",
+        "before": "photos/front-entry-before.jpg",
+        "after": "photos/front-entry-after.jpg"
+      },
+      {
+        "caption": "Stamped concrete deck with a wood-plank pattern",
+        "src": "photos/stamped-concrete-deck.jpg"
+      },
+      {
+        "caption": "Raised deck over a walkout patio",
+        "src": "photos/raised-deck.jpg"
+      },
+      {
+        "caption": "Raised deck, view from the top",
+        "src": "photos/raised-deck-surface.jpg"
+      }
+    ]
+  }
+]
