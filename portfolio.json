@@ -1,88 +1,118 @@
 [
   {
     "section": "Decks",
-    "photos": [
+    "projects": [
       {
-        "caption": "Lakeside covered deck with timber framing and a stone fireplace",
-        "before": "photos/lakeside-deck-before.jpg",
-        "after": "photos/lakeside-deck-after.jpg"
+        "project": "Lakeside covered deck and patio",
+        "photos": [
+          {
+            "caption": "Lakeside covered deck with timber framing and a stone fireplace",
+            "before": "photos/lakeside-deck-before.jpg",
+            "after": "photos/lakeside-deck-after.jpg"
+          },
+          {
+            "caption": "Lakeside patio with a curved cedar wall and pergola",
+            "before": "photos/lakeside-patio-before.jpg",
+            "after": "photos/lakeside-patio-after.jpg"
+          }
+        ]
       },
       {
-        "caption": "Lakeside patio with a curved cedar wall and pergola",
-        "before": "photos/lakeside-patio-before.jpg",
-        "after": "photos/lakeside-patio-after.jpg"
+        "project": "Wood deck with lattice and stairs",
+        "photos": [
+          {
+            "caption": "Wood deck with railing and lattice skirting",
+            "during": "photos/wood-deck-during.jpg",
+            "after": "photos/wood-deck-after.jpg"
+          },
+          {
+            "caption": "Wood deck stairs and railing",
+            "during": "photos/wood-deck-railing-during.jpg",
+            "after": "photos/wood-deck-stairs-after.jpg"
+          },
+          {
+            "caption": "Wood deck with room for a table and chairs",
+            "during": "photos/wood-deck-top-during.jpg",
+            "after": "photos/wood-deck-side-after.jpg"
+          }
+        ]
       },
       {
-        "caption": "Wood deck with railing and lattice skirting",
-        "during": "photos/wood-deck-during.jpg",
-        "after": "photos/wood-deck-after.jpg"
+        "project": "Poolside wood deck",
+        "photos": [
+          {
+            "caption": "Poolside wood deck, with steps down to the yard",
+            "during": "photos/pool-deck-during.jpg",
+            "after": "photos/pool-deck-steps-after.jpg"
+          },
+          {
+            "caption": "Poolside wood deck, stairs and railing",
+            "during": "photos/pool-deck-walkway-during.jpg",
+            "after": "photos/pool-deck-stairs-after.jpg"
+          },
+          {
+            "caption": "Poolside wood deck, before and after the railing",
+            "during": "photos/pool-deck-side-during.jpg",
+            "after": "photos/pool-deck-side-after.jpg"
+          },
+          {
+            "caption": "Poolside wood deck, fitted to the curve of the pool",
+            "during": "photos/pool-deck-curve-during.jpg",
+            "after": "photos/pool-deck-ladder-after.jpg"
+          }
+        ]
       },
       {
-        "caption": "Wood deck stairs and railing",
-        "during": "photos/wood-deck-railing-during.jpg",
-        "after": "photos/wood-deck-stairs-after.jpg"
+        "project": "Stamped concrete deck",
+        "photos": [
+          {
+            "caption": "Stamped concrete deck with a wood-plank pattern",
+            "src": "photos/stamped-concrete-deck.jpg"
+          },
+          {
+            "caption": "Stamping the wood-plank pattern into a concrete deck",
+            "src": "photos/stamped-concrete-deck-stamping.jpg"
+          }
+        ]
       },
       {
-        "caption": "Wood deck with room for a table and chairs",
-        "during": "photos/wood-deck-top-during.jpg",
-        "after": "photos/wood-deck-side-after.jpg"
+        "project": "Raised deck over a walkout patio",
+        "photos": [
+          {
+            "caption": "Raised deck over a walkout patio",
+            "src": "photos/raised-deck.jpg"
+          },
+          {
+            "caption": "Raised deck, view from the top",
+            "src": "photos/raised-deck-surface.jpg"
+          },
+          {
+            "caption": "Raised deck along the back of the house",
+            "src": "photos/raised-deck-back.jpg"
+          },
+          {
+            "caption": "Raised deck, finished edge",
+            "src": "photos/raised-deck-edge.jpg"
+          },
+          {
+            "caption": "Raised deck off the patio door",
+            "src": "photos/raised-deck-door.jpg"
+          }
+        ]
       },
       {
-        "caption": "Poolside wood deck, with steps down to the yard",
-        "during": "photos/pool-deck-during.jpg",
-        "after": "photos/pool-deck-steps-after.jpg"
-      },
-      {
-        "caption": "Poolside wood deck, stairs and railing",
-        "during": "photos/pool-deck-walkway-during.jpg",
-        "after": "photos/pool-deck-stairs-after.jpg"
-      },
-      {
-        "caption": "Poolside wood deck, before and after the railing",
-        "during": "photos/pool-deck-side-during.jpg",
-        "after": "photos/pool-deck-side-after.jpg"
-      },
-      {
-        "caption": "Poolside wood deck, fitted to the curve of the pool",
-        "during": "photos/pool-deck-curve-during.jpg",
-        "after": "photos/pool-deck-ladder-after.jpg"
-      },
-      {
-        "caption": "Front entry with a concrete walk, new steps and railing",
-        "before": "photos/front-entry-before.jpg",
-        "after": "photos/front-entry-after.jpg"
-      },
-      {
-        "caption": "New concrete walk along the side of the house",
-        "src": "photos/concrete-walk.jpg"
-      },
-      {
-        "caption": "Stamped concrete deck with a wood-plank pattern",
-        "src": "photos/stamped-concrete-deck.jpg"
-      },
-      {
-        "caption": "Stamping the wood-plank pattern into a concrete deck",
-        "src": "photos/stamped-concrete-deck-stamping.jpg"
-      },
-      {
-        "caption": "Raised deck over a walkout patio",
-        "src": "photos/raised-deck.jpg"
-      },
-      {
-        "caption": "Raised deck, view from the top",
-        "src": "photos/raised-deck-surface.jpg"
-      },
-      {
-        "caption": "Raised deck along the back of the house",
-        "src": "photos/raised-deck-back.jpg"
-      },
-      {
-        "caption": "Raised deck, finished edge",
-        "src": "photos/raised-deck-edge.jpg"
-      },
-      {
-        "caption": "Raised deck off the patio door",
-        "src": "photos/raised-deck-door.jpg"
+        "project": "Front entry and concrete walk",
+        "photos": [
+          {
+            "caption": "Front entry with a concrete walk, new steps and railing",
+            "before": "photos/front-entry-before.jpg",
+            "after": "photos/front-entry-after.jpg"
+          },
+          {
+            "caption": "New concrete walk along the side of the house",
+            "src": "photos/concrete-walk.jpg"
+          }
+        ]
       }
     ]
   }
