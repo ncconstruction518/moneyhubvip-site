@@ -23,6 +23,11 @@
         "after": "photos/wood-deck-stairs-after.jpg"
       },
       {
+        "caption": "Wood deck with room for a table and chairs",
+        "during": "photos/wood-deck-top-during.jpg",
+        "after": "photos/wood-deck-side-after.jpg"
+      },
+      {
         "caption": "Poolside wood deck, with steps down to the yard",
         "during": "photos/pool-deck-during.jpg",
         "after": "photos/pool-deck-steps-after.jpg"
@@ -33,13 +38,31 @@
         "after": "photos/pool-deck-stairs-after.jpg"
       },
       {
+        "caption": "Poolside wood deck, before and after the railing",
+        "during": "photos/pool-deck-side-during.jpg",
+        "after": "photos/pool-deck-side-after.jpg"
+      },
+      {
+        "caption": "Poolside wood deck, fitted to the curve of the pool",
+        "during": "photos/pool-deck-curve-during.jpg",
+        "after": "photos/pool-deck-ladder-after.jpg"
+      },
+      {
         "caption": "Front entry with a concrete walk, new steps and railing",
         "before": "photos/front-entry-before.jpg",
         "after": "photos/front-entry-after.jpg"
       },
       {
+        "caption": "New concrete walk along the side of the house",
+        "src": "photos/concrete-walk.jpg"
+      },
+      {
         "caption": "Stamped concrete deck with a wood-plank pattern",
         "src": "photos/stamped-concrete-deck.jpg"
+      },
+      {
+        "caption": "Stamping the wood-plank pattern into a concrete deck",
+        "src": "photos/stamped-concrete-deck-stamping.jpg"
       },
       {
         "caption": "Raised deck over a walkout patio",
@@ -48,6 +71,18 @@
       {
         "caption": "Raised deck, view from the top",
         "src": "photos/raised-deck-surface.jpg"
+      },
+      {
+        "caption": "Raised deck along the back of the house",
+        "src": "photos/raised-deck-back.jpg"
+      },
+      {
+        "caption": "Raised deck, finished edge",
+        "src": "photos/raised-deck-edge.jpg"
+      },
+      {
+        "caption": "Raised deck off the patio door",
+        "src": "photos/raised-deck-door.jpg"
       }
     ]
   }
