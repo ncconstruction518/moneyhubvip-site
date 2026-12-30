@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- If the script at the bottom of this page changes, the sha256 value below must be updated or the script will not run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+3rVdMTxkAjoEwANm6AavOi4QDVlzdxXpQX5EdBxzY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0AFXS6QStt5tz8fcsEANayONGidRwWXj5OUcmh0RO/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NC Construction LLC — Custom Builds, Remodels &amp; Additions</title>
@@ -213,6 +213,30 @@
   .service-card:hover{border-color:var(--blue-glow);transform:translateY(-3px);}
   .service-card h3{font-size:18px;color:var(--chrome-1);margin-bottom:10px;}
   .service-card p{color:var(--text-dim);font-size:14.5px;}
+  .service-card.has-projects{cursor:pointer;border-color:var(--line-strong);}
+  .service-more{
+    margin-top:14px;padding:6px 0;background:none;border:0;cursor:pointer;color:var(--amber);
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .service-more:focus-visible,.service-close:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px;}
+
+  /* SERVICE PANEL (opens from a service card) */
+  .service-panel{
+    width:min(1080px,calc(100% - 32px));max-width:none;max-height:calc(100% - 48px);
+    padding:0;overflow-y:auto;overscroll-behavior:contain;color:var(--text);
+    background:var(--panel-3);border:1px solid var(--line-strong);border-radius:3px;
+  }
+  .service-panel::backdrop{background:rgba(3,6,12,.82);}
+  .service-panel-top{
+    position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 28px;background:var(--panel-3);border-bottom:1px solid var(--line);
+  }
+  .service-panel-top h2{font-size:24px;color:var(--chrome-1);}
+  .service-close{flex:none;padding:10px 16px;}
+  .service-panel-body{padding:24px 28px 32px;}
+  .service-panel-body > p{margin:0 0 24px;max-width:64ch;color:var(--text-dim);}
+  .service-panel-body > .btn{margin-top:28px;}
+  @media (max-width:600px){.service-panel-top{padding:12px 18px;}.service-panel-top h2{font-size:19px;}.service-panel-body{padding:18px 18px 26px;}}
   @media (max-width:920px){.services-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:600px){.services-grid{grid-template-columns:1fr;}}
 
@@ -512,7 +536,7 @@
           <h3>Kitchen &amp; Bath Remodels</h3>
           <p>Full gut renovations or targeted upgrades, built around your layout ideas and everyday routine.</p>
         </div>
-        <div class="service-card">
+        <div class="service-card" data-projects="Decks">
           <h3>Decks &amp; Outdoor Living</h3>
           <p>Decks, porches, and outdoor structures designed to hold up to real weather and real use.</p>
         </div>
@@ -829,6 +853,19 @@
 
 </main>
 
+<!-- Opened by a service card that has finished projects in portfolio.json (matched by data-projects) -->
+<dialog class="service-panel" id="servicePanel" aria-labelledby="servicePanelTitle">
+  <div class="service-panel-top">
+    <h2 id="servicePanelTitle"></h2>
+    <button type="button" class="btn btn-ghost service-close" id="servicePanelClose">Close</button>
+  </div>
+  <div class="service-panel-body">
+    <p id="servicePanelText"></p>
+    <div class="portfolio-grid" id="servicePanelGrid"></div>
+    <a href="#plan" class="btn btn-amber" id="servicePanelPlan">Start Your Scope</a>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="footer-top">
@@ -1100,6 +1137,53 @@
   var portfolioGrid = document.getElementById('portfolioGrid');
   var portfolioEmpty = portfolioGrid.firstElementChild;
 
+  function buildCard(job, onRemoved){
+    var card = document.createElement('figure');
+    card.className = 'portfolio-item';
+    var row = document.createElement('div');
+    row.className = 'portfolio-shots';
+    card.appendChild(row);
+    job.shots.forEach(function(shot){
+      var box = document.createElement('div');
+      box.className = 'portfolio-shot';
+      var video = isVideo(shot.url);
+      var img = document.createElement(video ? 'video' : 'img');
+      var label = (job.text || 'NC Construction project ' + (video ? 'video' : 'photo')) + (shot.tag ? ' (' + shot.tag + ')' : '');
+      if(video){
+        img.controls = true;
+        img.playsInline = true;
+        img.preload = 'metadata';
+        img.setAttribute('aria-label', label);
+        if(shot.poster) img.poster = shot.poster;
+        row.classList.add('has-video');
+      } else {
+        img.loading = 'lazy';
+        img.alt = label;
+      }
+      // a photo or video that can't load is removed; if none are left, the message comes back
+      img.addEventListener('error', function(){
+        box.remove();
+        if(!row.children.length) card.remove();
+        if(onRemoved) onRemoved();
+      });
+      img.src = shot.url;
+      box.appendChild(img);
+      if(shot.tag){
+        var tag = document.createElement('span');
+        tag.className = 'portfolio-tag';
+        tag.textContent = shot.tag;
+        box.appendChild(tag);
+      }
+      row.appendChild(box);
+    });
+    if(job.text){
+      var cap = document.createElement('figcaption');
+      cap.textContent = job.text;
+      card.appendChild(cap);
+    }
+    return card;
+  }
+
   function showJobs(jobs){
     if(!jobs.length) return;
     portfolioGrid.textContent = '';
@@ -1112,59 +1196,60 @@
         portfolioGrid.appendChild(heading);
       }
       lastSection = job.section;
-      var card = document.createElement('figure');
-      card.className = 'portfolio-item';
-      var row = document.createElement('div');
-      row.className = 'portfolio-shots';
-      card.appendChild(row);
-      job.shots.forEach(function(shot){
-        var box = document.createElement('div');
-        box.className = 'portfolio-shot';
-        var video = isVideo(shot.url);
-        var img = document.createElement(video ? 'video' : 'img');
-        var label = (job.text || 'NC Construction project ' + (video ? 'video' : 'photo')) + (shot.tag ? ' (' + shot.tag + ')' : '');
-        if(video){
-          img.controls = true;
-          img.playsInline = true;
-          img.preload = 'metadata';
-          img.setAttribute('aria-label', label);
-          if(shot.poster) img.poster = shot.poster;
-          row.classList.add('has-video');
-        } else {
-          img.loading = 'lazy';
-          img.alt = label;
-        }
-        // a photo or video that can't load is removed; if none are left, the message comes back
-        img.addEventListener('error', function(){
-          box.remove();
-          if(!row.children.length) card.remove();
-          if(!portfolioGrid.querySelector('.portfolio-item')){ portfolioGrid.textContent = ''; portfolioGrid.appendChild(portfolioEmpty); }
-        });
-        img.src = shot.url;
-        box.appendChild(img);
-        if(shot.tag){
-          var tag = document.createElement('span');
-          tag.className = 'portfolio-tag';
-          tag.textContent = shot.tag;
-          box.appendChild(tag);
-        }
-        row.appendChild(box);
-      });
-      if(job.text){
-        var cap = document.createElement('figcaption');
-        cap.textContent = job.text;
-        card.appendChild(cap);
-      }
-      portfolioGrid.appendChild(card);
+      portfolioGrid.appendChild(buildCard(job, function(){
+        if(!portfolioGrid.querySelector('.portfolio-item')){ portfolioGrid.textContent = ''; portfolioGrid.appendChild(portfolioEmpty); }
+      }));
     });
     // a long photo list can be too tall for the scroll-reveal trigger, so show it directly
     portfolioGrid.classList.add('in');
   }
 
+  // ---- Service cards that open their finished projects ----
+  var panel = document.getElementById('servicePanel');
+  var panelGrid = document.getElementById('servicePanelGrid');
+
+  function openPanel(card, jobs){
+    document.getElementById('servicePanelTitle').textContent = card.querySelector('h3').textContent;
+    document.getElementById('servicePanelText').textContent = card.querySelector('p').textContent;
+    panelGrid.textContent = '';
+    jobs.forEach(function(job){ panelGrid.appendChild(buildCard(job)); });
+    document.documentElement.style.overflow = 'hidden';
+    panel.showModal();
+    panel.scrollTop = 0;
+  }
+  function linkServices(jobs){
+    if(!panel.showModal) return;
+    document.querySelectorAll('.service-card[data-projects]').forEach(function(card){
+      var mine = jobs.filter(function(job){ return job.section === card.getAttribute('data-projects'); });
+      if(!mine.length) return;
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'service-more';
+      more.textContent = 'See finished projects →';
+      more.setAttribute('aria-haspopup', 'dialog');
+      card.appendChild(more);
+      card.classList.add('has-projects');
+      card.addEventListener('click', function(){ openPanel(card, mine); });
+    });
+  }
+  document.getElementById('servicePanelClose').addEventListener('click', function(){ panel.close(); });
+  document.getElementById('servicePanelPlan').addEventListener('click', function(){ panel.close(); });
+  // a click on the dark area around the panel closes it
+  panel.addEventListener('click', function(e){ if(e.target === panel) panel.close(); });
+  // emptying the grid also stops any video that is playing
+  panel.addEventListener('close', function(){
+    document.documentElement.style.overflow = '';
+    panelGrid.textContent = '';
+  });
+
   if(window.fetch){
     fetch('portfolio.json', {cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(data){ showJobs(collectJobs(data, '', 0, [])); })
+      .then(function(data){
+        var jobs = collectJobs(data, '', 0, []);
+        showJobs(jobs);
+        linkServices(jobs);
+      })
       .catch(function(){ /* keep the message already on the page */ });
   }
 })();
