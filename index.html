@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- If the script at the bottom of this page changes, the sha256 value below must be updated or the script will not run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0AFXS6QStt5tz8fcsEANayONGidRwWXj5OUcmh0RO/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-juBk3DxFs8lDJExpk6N7BWtLYk5bqnj60vLcvfkoS8o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NC Construction LLC — Custom Builds, Remodels &amp; Additions</title>
@@ -144,6 +144,22 @@
   .nav-links a:hover{color:var(--blue-glow);}
   .nav-links a.btn-amber,.nav-links a.btn-amber:hover{color:#1a0f00;}
   @media (min-width:921px){.nav-links a.btn-amber{display:none;}}
+  /* phone and email under the Contact link: drops down on a computer, listed in the menu on a phone */
+  .nav-contact{position:relative;}
+  .nav-contact > a{display:block;}
+  .nav-contact-info{display:flex;flex-direction:column;gap:12px;}
+  .nav-links .nav-contact-info a{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.01em;text-transform:none;color:var(--chrome-1);}
+  .nav-links .nav-contact-info a:hover{color:var(--blue-glow);}
+  @media (min-width:921px){
+    .nav-contact{padding:14px 0;margin:-14px 0;}
+    .nav-contact-info{
+      position:absolute;top:100%;right:0;padding:20px 24px;white-space:nowrap;
+      background:var(--ink);border:1px solid var(--line-strong);border-radius:3px;
+      opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s;
+    }
+    .nav-contact:hover .nav-contact-info,.nav-contact:focus-within .nav-contact-info{opacity:1;visibility:visible;}
+  }
+  @media (max-width:920px){.nav-contact-info{margin-top:14px;}}
   .nav-cta{display:flex;align-items:center;gap:16px;}
   .nav-toggle{display:none;background:none;border:1px solid var(--line-strong);color:var(--text);padding:8px 10px;border-radius:2px;cursor:pointer;}
 
@@ -186,6 +202,12 @@
     max-width:56ch;margin:0 auto 34px;color:var(--text-dim);font-size:17px;
   }
   .hero-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .hero-contact{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:38px;}
+  .hero-contact a{font-family:var(--font-display);font-weight:700;line-height:1.15;text-decoration:none;}
+  .hero-contact .phone{font-size:clamp(40px,5.4vw,58px);}
+  .hero-contact .email{font-size:clamp(20px,6.4vw,38px);}
+  .hero-contact a:hover{filter:brightness(1.15);}
+  .hero-contact a:focus-visible{outline:2px solid var(--blue-glow);outline-offset:6px;}
 
   /* section shells */
   .section{padding:88px 0;}
@@ -220,6 +242,31 @@
   }
   .service-more:focus-visible,.service-close:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px;}
 
+  /* SLIDESHOW */
+  .slides{padding:56px 0 64px;}
+  .slides-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;}
+  .slides-head h2{font-size:clamp(24px,3vw,34px);}
+  .slides-buttons{display:flex;flex:none;gap:8px;}
+  .slides-buttons button{
+    width:44px;height:44px;padding:0;cursor:pointer;color:var(--text);font-size:16px;line-height:1;
+    background:transparent;border:1px solid var(--line-strong);border-radius:3px;
+  }
+  .slides-buttons button:hover{border-color:var(--blue-glow);color:var(--blue-glow);}
+  .slides-buttons button:focus-visible,.slide:focus-visible{outline:2px solid var(--blue-glow);outline-offset:-2px;}
+  .slides-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .slides-track::-webkit-scrollbar{display:none;}
+  .slide{
+    position:relative;flex:0 0 calc((100% - 36px)/3);aspect-ratio:1;padding:0;cursor:pointer;overflow:hidden;
+    scroll-snap-align:start;background:var(--panel-3);border:1px solid var(--line-strong);border-radius:3px;
+  }
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .slide span{
+    position:absolute;left:0;right:0;bottom:0;padding:12px 14px;text-align:left;background:var(--ink-veil);
+    font-family:var(--font-display);font-size:16px;letter-spacing:.01em;text-transform:uppercase;color:var(--chrome-1);
+  }
+  @media (max-width:920px){.slide{flex-basis:calc((100% - 18px)/2);}}
+  @media (max-width:600px){.slides{padding:40px 0 48px;}.slide{flex-basis:88%;}.slides-track{gap:12px;}}
+
   /* SERVICE PANEL (opens from a service card) */
   .service-panel{
     width:min(1080px,calc(100% - 32px));max-width:none;max-height:calc(100% - 48px);
@@ -232,11 +279,13 @@
     padding:16px 28px;background:var(--panel-3);border-bottom:1px solid var(--line);
   }
   .service-panel-top h2{font-size:24px;color:var(--chrome-1);}
+  .service-panel-buttons{display:flex;flex:none;gap:10px;}
   .service-close{flex:none;padding:10px 16px;}
+  .service-close[hidden]{display:none;}
   .service-panel-body{padding:24px 28px 32px;}
   .service-panel-body > p{margin:0 0 24px;max-width:64ch;color:var(--text-dim);}
   .service-panel-body > .btn{margin-top:28px;}
-  @media (max-width:600px){.service-panel-top{padding:12px 18px;}.service-panel-top h2{font-size:19px;}.service-panel-body{padding:18px 18px 26px;}}
+  @media (max-width:600px){.service-panel-top{padding:12px 18px;}.service-panel-top h2{font-size:17px;}.service-close{padding:9px 10px;letter-spacing:.02em;}.service-panel-body{padding:18px 18px 26px;}}
   @media (max-width:920px){.services-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:600px){.services-grid{grid-template-columns:1fr;}}
 
@@ -271,6 +320,16 @@
   /* PORTFOLIO */
   .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
   .portfolio-group{grid-column:1/-1;margin:0;}
+  .portfolio-all{grid-column:1/-1;justify-self:start;}
+  .set-tile{display:block;width:100%;padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .2s ease, transform .2s ease;}
+  .set-tile:hover{border-color:var(--blue-glow);transform:translateY(-3px);}
+  .set-tile:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px;}
+  .set-tile .portfolio-shots,.set-tile .portfolio-shot{display:flex;}
+  .set-tile .portfolio-shots.has-video{flex-direction:row;aspect-ratio:4/3;}
+  .set-tile .portfolio-shots.has-video .portfolio-shot{flex:1 1 0;aspect-ratio:auto;}
+  .set-info{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:14px;}
+  .set-name{font-family:var(--font-display);font-size:17px;text-transform:uppercase;letter-spacing:.01em;color:var(--chrome-1);}
+  .set-count{flex:none;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--amber);}
   .portfolio-placeholder{
     aspect-ratio:4/3;border:1px dashed var(--line-strong);border-radius:3px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
@@ -451,7 +510,13 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#plan">Plan Your Project</a>
       <a href="#companies">Our Companies</a>
-      <a href="#contact">Contact</a>
+      <div class="nav-contact">
+        <a href="#contact">Contact</a>
+        <div class="nav-contact-info">
+          <a href="tel:+17122296364">(712) 229-6364</a>
+          <a href="mailto:ncconstruction518@gmail.com">ncconstruction518@gmail.com</a>
+        </div>
+      </div>
       <a href="#plan" class="btn btn-amber" style="margin-top:8px;">Get a Free Scope</a>
     </nav>
     <div class="nav-cta">
@@ -475,10 +540,32 @@
         <a href="#plan" class="btn btn-amber">Start Your Scope</a>
         <a href="#portfolio" class="btn btn-ghost">See Our Work</a>
       </div>
+      <div class="hero-contact">
+        <a class="chrome phone" href="tel:+17122296364">(712) 229-6364</a>
+        <a class="chrome email" href="mailto:ncconstruction518@gmail.com">ncconstruction518@gmail.com</a>
+      </div>
     </div>
   </section>
 
   <div class="beam"></div>
+
+  <!-- SLIDESHOW: filled from the finished photos in portfolio.json; stays hidden if there are none -->
+  <section class="slides" id="slides" aria-label="Slideshow of finished projects" hidden>
+    <div class="wrap">
+      <div class="slides-head">
+        <div>
+          <div class="eyebrow">FINISHED PROJECTS</div>
+          <h2>Our work</h2>
+        </div>
+        <div class="slides-buttons">
+          <button type="button" id="slidesPrev" aria-label="Previous photo">←</button>
+          <button type="button" id="slidesPause" aria-label="Pause slideshow">❚❚</button>
+          <button type="button" id="slidesNext" aria-label="Next photo">→</button>
+        </div>
+      </div>
+      <div class="slides-track" id="slidesTrack"></div>
+    </div>
+  </section>
 
   <!-- VALUES -->
   <section class="section" id="about">
@@ -853,11 +940,14 @@
 
 </main>
 
-<!-- Opened by a service card that has finished projects in portfolio.json (matched by data-projects) -->
+<!-- Opened by a service card that has finished projects in portfolio.json (matched by data-projects), and by the job sets in Before & After -->
 <dialog class="service-panel" id="servicePanel" aria-labelledby="servicePanelTitle">
   <div class="service-panel-top">
     <h2 id="servicePanelTitle"></h2>
-    <button type="button" class="btn btn-ghost service-close" id="servicePanelClose">Close</button>
+    <div class="service-panel-buttons">
+      <button type="button" class="btn btn-ghost service-close" id="servicePanelBack" hidden>← All jobs</button>
+      <button type="button" class="btn btn-ghost service-close" id="servicePanelClose">Close</button>
+    </div>
   </div>
   <div class="service-panel-body">
     <p id="servicePanelText"></p>
@@ -1110,15 +1200,16 @@
     }
     return null;
   }
-  function collectJobs(value, fallbackText, depth, out, section){
+  function collectJobs(value, fallbackText, depth, out, section, project){
     if(typeof value === 'string') value = {src:value};
-    if(!value || typeof value !== 'object' || depth > 4) return out;
+    if(!value || typeof value !== 'object' || depth > 8) return out;
     if(Array.isArray(value)){
-      value.forEach(function(v){ collectJobs(v, fallbackText, depth + 1, out, section); });
+      value.forEach(function(v){ collectJobs(v, fallbackText, depth + 1, out, section, project); });
       return out;
     }
     var text = findText(value) || fallbackText;
     if(typeof value.section === 'string' && value.section.trim()) section = value.section.trim();
+    if(typeof value.project === 'string' && value.project.trim()) project = value.project.trim();
     var shots = [];
     ['before','during','after'].forEach(function(tag){
       var url = findUrl(value[tag]);
@@ -1128,16 +1219,16 @@
       var single = findUrl(value);
       if(single) shots.push({url:single, tag:'', poster:safeUrl(value.poster)});
     }
-    if(shots.length) out.push({text:text, shots:shots, section:section || ''});
+    if(shots.length) out.push({text:text, shots:shots, section:section || '', project:project || text || 'Finished project'});
     var list = findList(value);
-    if(list) collectJobs(list, text, depth + 1, out, section);
+    if(list) collectJobs(list, text, depth + 1, out, section, project);
     return out;
   }
 
   var portfolioGrid = document.getElementById('portfolioGrid');
   var portfolioEmpty = portfolioGrid.firstElementChild;
 
-  function buildCard(job, onRemoved){
+  function buildCard(job){
     var card = document.createElement('figure');
     card.className = 'portfolio-item';
     var row = document.createElement('div');
@@ -1160,11 +1251,10 @@
         img.loading = 'lazy';
         img.alt = label;
       }
-      // a photo or video that can't load is removed; if none are left, the message comes back
+      // a photo or video that can't load is removed
       img.addEventListener('error', function(){
         box.remove();
         if(!row.children.length) card.remove();
-        if(onRemoved) onRemoved();
       });
       img.src = shot.url;
       box.appendChild(img);
@@ -1184,60 +1274,225 @@
     return card;
   }
 
+  // ---- Job sets: each job is one tile that opens its own photos ----
+  var SETS_ON_PAGE = 2; // how many sets each kind of work shows before the "See all" button
+  var panel = document.getElementById('servicePanel');
+  var panelGrid = document.getElementById('servicePanelGrid');
+  var panelTitle = document.getElementById('servicePanelTitle');
+  var panelText = document.getElementById('servicePanelText');
+  var panelBack = document.getElementById('servicePanelBack');
+  var openGroup = null, openTile = 0;
+
+  // sorts the photos into kinds of work (sections), each holding its job sets
+  function groupJobs(jobs){
+    var groups = [];
+    jobs.forEach(function(job){
+      var group = groups.filter(function(g){ return g.name === job.section; })[0];
+      if(!group){
+        group = {name:job.section, title:job.section || 'Finished projects', text:'', sets:[]};
+        document.querySelectorAll('.service-card[data-projects]').forEach(function(card){
+          if(card.getAttribute('data-projects') !== job.section) return;
+          group.card = card;
+          group.title = card.querySelector('h3').textContent;
+          group.text = card.querySelector('p').textContent;
+        });
+        groups.push(group);
+      }
+      var set = group.sets.filter(function(x){ return x.name === job.project; })[0];
+      if(!set){ set = {name:job.project, jobs:[]}; group.sets.push(set); }
+      set.jobs.push(job);
+    });
+    return groups;
+  }
+
+  function buildTile(set, onOpen){
+    var tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'portfolio-item set-tile';
+    tile.setAttribute('aria-haspopup', 'dialog');
+    tile.appendChild(buildCard(set.jobs[0]).firstElementChild);
+    tile.querySelectorAll('video').forEach(function(v){ v.controls = false; v.tabIndex = -1; });
+    var total = 0, videos = 0;
+    set.jobs.forEach(function(job){ job.shots.forEach(function(shot){ total++; if(isVideo(shot.url)) videos++; }); });
+    var info = document.createElement('span');
+    info.className = 'set-info';
+    var name = document.createElement('span');
+    name.className = 'set-name';
+    name.textContent = set.name;
+    var count = document.createElement('span');
+    count.className = 'set-count';
+    var word = videos === 0 ? 'photo' : videos === total ? 'video' : 'item';
+    count.textContent = total + ' ' + word + (total === 1 ? '' : 's') + ' →';
+    info.appendChild(name);
+    info.appendChild(count);
+    tile.appendChild(info);
+    tile.addEventListener('click', onOpen);
+    return tile;
+  }
+
+  function showPanel(){
+    if(!panel.open){
+      document.documentElement.style.overflow = 'hidden';
+      panel.showModal();
+    }
+    panel.scrollTop = 0;
+  }
+  function openSets(group){
+    if(group.sets.length === 1){ openSet(group, 0); return; }
+    openGroup = group;
+    panelTitle.textContent = group.title;
+    panelText.textContent = group.text;
+    panelText.hidden = !group.text;
+    panelBack.hidden = true;
+    panelGrid.textContent = '';
+    group.sets.forEach(function(set, i){ panelGrid.appendChild(buildTile(set, function(){ openSet(group, i); })); });
+    showPanel();
+  }
+  function openSet(group, i){
+    openGroup = group;
+    openTile = i;
+    panelTitle.textContent = group.sets[i].name;
+    panelText.textContent = group.text;
+    panelText.hidden = group.sets.length > 1 || !group.text;
+    panelBack.hidden = group.sets.length < 2;
+    panelGrid.textContent = '';
+    group.sets[i].jobs.forEach(function(job){ panelGrid.appendChild(buildCard(job)); });
+    showPanel();
+    if(!panelBack.hidden) panelBack.focus();
+  }
+
   function showJobs(jobs){
     if(!jobs.length) return;
     portfolioGrid.textContent = '';
-    var lastSection = '';
-    jobs.forEach(function(job){
-      if(job.section && job.section !== lastSection){
+    var groups = groupJobs(jobs);
+    startSlides(groups);
+    groups.forEach(function(group){
+      if(group.name){
         var heading = document.createElement('h3');
         heading.className = 'portfolio-group';
-        heading.textContent = job.section;
+        heading.textContent = group.name;
         portfolioGrid.appendChild(heading);
       }
-      lastSection = job.section;
-      portfolioGrid.appendChild(buildCard(job, function(){
-        if(!portfolioGrid.querySelector('.portfolio-item')){ portfolioGrid.textContent = ''; portfolioGrid.appendChild(portfolioEmpty); }
-      }));
+      if(!panel.showModal){
+        // very old browsers can't open the panel, so they get every photo on the page
+        group.sets.forEach(function(set){ set.jobs.forEach(function(job){ portfolioGrid.appendChild(buildCard(job)); }); });
+        return;
+      }
+      group.sets.slice(0, SETS_ON_PAGE).forEach(function(set, i){
+        portfolioGrid.appendChild(buildTile(set, function(){ openSet(group, i); }));
+      });
+      if(group.sets.length > SETS_ON_PAGE){
+        var all = document.createElement('button');
+        all.type = 'button';
+        all.className = 'btn btn-ghost portfolio-all';
+        all.textContent = 'See all ' + group.sets.length + ' jobs →';
+        all.setAttribute('aria-haspopup', 'dialog');
+        all.addEventListener('click', function(){ openSets(group); });
+        portfolioGrid.appendChild(all);
+      }
+      if(group.card){
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'service-more';
+        more.textContent = 'See finished projects →';
+        more.setAttribute('aria-haspopup', 'dialog');
+        group.card.appendChild(more);
+        group.card.classList.add('has-projects');
+        group.card.addEventListener('click', function(){ openSets(group); });
+      }
     });
-    // a long photo list can be too tall for the scroll-reveal trigger, so show it directly
     portfolioGrid.classList.add('in');
   }
 
-  // ---- Service cards that open their finished projects ----
-  var panel = document.getElementById('servicePanel');
-  var panelGrid = document.getElementById('servicePanelGrid');
+  // ---- Slideshow of finished photos ----
+  var SLIDES_PER_SET = 2, MAX_SLIDES = 24, SLIDE_SECONDS = 4;
 
-  function openPanel(card, jobs){
-    document.getElementById('servicePanelTitle').textContent = card.querySelector('h3').textContent;
-    document.getElementById('servicePanelText').textContent = card.querySelector('p').textContent;
-    panelGrid.textContent = '';
-    jobs.forEach(function(job){ panelGrid.appendChild(buildCard(job)); });
-    document.documentElement.style.overflow = 'hidden';
-    panel.showModal();
-    panel.scrollTop = 0;
-  }
-  function linkServices(jobs){
-    if(!panel.showModal) return;
-    document.querySelectorAll('.service-card[data-projects]').forEach(function(card){
-      var mine = jobs.filter(function(job){ return job.section === card.getAttribute('data-projects'); });
-      if(!mine.length) return;
-      var more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'service-more';
-      more.textContent = 'See finished projects →';
-      more.setAttribute('aria-haspopup', 'dialog');
-      card.appendChild(more);
-      card.classList.add('has-projects');
-      card.addEventListener('click', function(){ openPanel(card, mine); });
+  function startSlides(groups){
+    var section = document.getElementById('slides');
+    var track = document.getElementById('slidesTrack');
+    var pause = document.getElementById('slidesPause');
+    var lists = [];
+    groups.forEach(function(group){
+      group.sets.forEach(function(set, i){
+        var shots = [];
+        set.jobs.forEach(function(job){
+          job.shots.forEach(function(shot){
+            if((shot.tag === 'after' || !shot.tag) && !isVideo(shot.url)) shots.push({url:shot.url, text:job.text, group:group, index:i});
+          });
+        });
+        lists.push(shots);
+      });
     });
+    // one photo from every job first, then a second from each
+    var picks = [];
+    for(var round = 0; round < SLIDES_PER_SET; round++){
+      lists.forEach(function(shots){ if(shots[round] && picks.length < MAX_SLIDES) picks.push(shots[round]); });
+    }
+    if(!picks.length || !panel.showModal) return;
+    picks.forEach(function(pick){
+      var slide = document.createElement('button');
+      slide.type = 'button';
+      slide.className = 'slide';
+      slide.setAttribute('aria-haspopup', 'dialog');
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = pick.text;
+      img.addEventListener('error', function(){ slide.remove(); if(!track.children.length) section.hidden = true; });
+      img.src = pick.url;
+      var name = document.createElement('span');
+      name.textContent = pick.group.sets[pick.index].name;
+      slide.appendChild(img);
+      slide.appendChild(name);
+      slide.addEventListener('click', function(){ openSet(pick.group, pick.index); });
+      track.appendChild(slide);
+    });
+    section.hidden = false;
+
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = calm, busy = false, inView = false;
+    function step(direction){
+      var first = track.children[0], second = track.children[1];
+      if(!second) return;
+      var width = second.offsetLeft - first.offsetLeft;
+      var end = track.scrollWidth - track.clientWidth;
+      var left = track.scrollLeft + direction * width;
+      if(direction > 0 && track.scrollLeft >= end - 4) left = 0;
+      if(direction < 0 && track.scrollLeft <= 4) left = end;
+      track.scrollTo({left:left, behavior:calm ? 'auto' : 'smooth'});
+    }
+    function showPaused(){
+      pause.textContent = paused ? '▶' : '❚❚';
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    }
+    showPaused();
+    pause.addEventListener('click', function(){ paused = !paused; showPaused(); });
+    document.getElementById('slidesPrev').addEventListener('click', function(){ paused = true; showPaused(); step(-1); });
+    document.getElementById('slidesNext').addEventListener('click', function(){ paused = true; showPaused(); step(1); });
+    // it waits while someone is pointing at, tabbing through or swiping the photos
+    track.addEventListener('mouseenter', function(){ busy = true; });
+    track.addEventListener('mouseleave', function(){ busy = false; });
+    track.addEventListener('focusin', function(){ busy = true; });
+    track.addEventListener('focusout', function(){ busy = false; });
+    track.addEventListener('touchstart', function(){ paused = true; showPaused(); }, {passive:true});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){ inView = entries[entries.length - 1].isIntersecting; }, {threshold:0.3}).observe(track);
+    } else { inView = true; }
+    setInterval(function(){ if(!paused && !busy && inView && !document.hidden && !panel.open) step(1); }, SLIDE_SECONDS * 1000);
   }
+
+  panelBack.addEventListener('click', function(){
+    var i = openTile;
+    openSets(openGroup);
+    var tile = panelGrid.children[i];
+    if(tile){ tile.focus({preventScroll:true}); tile.scrollIntoView({block:'nearest'}); }
+  });
   document.getElementById('servicePanelClose').addEventListener('click', function(){ panel.close(); });
   document.getElementById('servicePanelPlan').addEventListener('click', function(){ panel.close(); });
   // a click on the dark area around the panel closes it
   panel.addEventListener('click', function(e){ if(e.target === panel) panel.close(); });
   // emptying the grid also stops any video that is playing
   panel.addEventListener('close', function(){
+    if(panel.open) return; // opened again before this event arrived
     document.documentElement.style.overflow = '';
     panelGrid.textContent = '';
   });
@@ -1246,9 +1501,7 @@
     fetch('portfolio.json', {cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(data){
-        var jobs = collectJobs(data, '', 0, []);
-        showJobs(jobs);
-        linkServices(jobs);
+        showJobs(collectJobs(data, '', 0, []));
       })
       .catch(function(){ /* keep the message already on the page */ });
   }
